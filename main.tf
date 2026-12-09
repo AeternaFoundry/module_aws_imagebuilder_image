@@ -40,6 +40,13 @@ resource "aws_imagebuilder_image" "imagebuilder_images" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
+
   dynamic "workflow" {
     for_each = each.value.workflow != null ? each.value.workflow : []
     content {

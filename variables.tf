@@ -22,6 +22,8 @@ Optional:
         - timeout_minutes (optional)
     - logging_configuration (block):
         - log_group_name (required)
+    - timeouts (block):
+        - create (optional)
     - workflow (block):
         - on_failure (optional)
         - parallel_group (optional)
@@ -54,6 +56,9 @@ EOT
     }))
     logging_configuration = optional(object({
       log_group_name = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
     }))
     workflow = optional(list(object({
       on_failure     = optional(string)
